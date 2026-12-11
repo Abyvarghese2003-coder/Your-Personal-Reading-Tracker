@@ -2,7 +2,7 @@ const bookForm = document.getElementById("book-form");
 const params = new URLSearchParams(window.location.search);
 const editId = params.get("id");
 
-// 1. Pre-fill form if editing
+
 if (editId) {
   const existingBook = getBooksId(editId);
 
@@ -20,7 +20,7 @@ if (editId) {
   }
 }
 
-// 2. Save or update on submit
+
 bookForm.addEventListener("submit", (e) => {
   e.preventDefault();
 
@@ -28,13 +28,13 @@ const totalPages = Number(document.getElementById("total-pages").value);
   let pagesRead = Number(document.getElementById("pages-read").value);
   let status = document.getElementById("status").value;
 
-  // Stop submit if pages read is higher than total pages
+ 
   if (pagesRead > totalPages) {
     alert("Pages read cannot be greater than total pages!");
     return;
   }
 
-  // Keep status and page count synchronized
+
   if (pagesRead === totalPages) {
     status = "Completed";
   } else if (status === "Completed") {
