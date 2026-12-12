@@ -55,7 +55,7 @@ function displayBooks(data) {
     const currentlySaved = getBooks().some((book) => book.id === bookId);
 
     if (currentlySaved) {
-      // Remove from localStorage
+  
       if(confirm("remove this book from your shelf")){
          deleteBook(bookId);
       saveBtn.textContent = "+ Add to Shelf";
@@ -63,7 +63,7 @@ function displayBooks(data) {
       }
      
     } else {
-      // Save to localStorage
+    
       const bookToSave = {
         id: bookId,
         title: title,

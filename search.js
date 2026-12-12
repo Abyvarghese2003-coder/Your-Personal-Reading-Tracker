@@ -85,7 +85,7 @@ function renderBooks(docs)
     }).join("");    
 }
 
-//Search from submition handling
+
 searchform.addEventListener("submit",(e)=>{
     e.preventDefault()
     const query=searchInput.value.trim()
@@ -95,12 +95,12 @@ searchform.addEventListener("submit",(e)=>{
     }
 })
 
-// loading inital books
+
 document.addEventListener("DOMContentLoaded",()=>{
     fetchBooks("Javascript")
 })
 
-// creating localstorage and saving to it
+
 resultsGrid.addEventListener("click", (e) => {
   if (!e.target.classList.contains("add-btn")) return;
 
@@ -108,18 +108,18 @@ resultsGrid.addEventListener("click", (e) => {
   const doc = currentbook[index];
   const cleanID = doc.key.replace("/works/", "");
 
-  // Check if the book is already in localStorage
+
   const isSaved = getBooks().some((saved) => saved.id === cleanID);
 
   if (isSaved) {
-    // 1. Warn first, then remove
+
     if (confirm("Remove this book from your shelf?")) {
       deleteBook(cleanID);
       e.target.textContent = "+ Add to Shelf";
       e.target.classList.replace("btn-outline-danger", "btn-outline-primary");
     }
   } else {
-    // 2. Save new book
+
     const bookToSave = {
       id: cleanID,
       title: doc.title || "Untitled",

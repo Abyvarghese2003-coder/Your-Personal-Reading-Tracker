@@ -1,80 +1,85 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>BookShelf - Discover</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BookShelf - Discover</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body class="d-flex flex-column min-vh-100">
 
-<nav class="navbar navbar-expand-lg navbar-dark" style="background-color: rgb(0, 128, 255);">
-  <div class="container-fluid">
-    <a class="navbar-brand" href="index.html">BookShelf</a>
-    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-      <span class="navbar-toggler-icon"></span>
-    </button>
+  <nav class="navbar navbar-expand-lg navbar-editorial sticky-top py-3">
+    <div class="container">
+      <a class="navbar-brand" href="home.html">BookShelf</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
 
-    <div class="collapse navbar-collapse" id="navbarNav">
-      <ul class="navbar-nav mx-auto">
-        <li class="nav-item">
-          <a class="nav-link active" aria-current="page" href="index.html">Discover</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" href="shelf.html">My Shelf</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link"  href="about.html">About</a>
-        </li>
-      </ul>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav mx-auto gap-lg-2">
+          <li class="nav-item">
+            <a class="nav-link active" aria-current="page" href="index.html">Discover</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="shelf.html">My Shelf</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="about.html">About</a>
+          </li>
+        </ul>
 
-      <ul class="navbar-nav">
-        <li class="nav-item">
-          
-          <a class="nav-link" href="add.html"><i class="fa-solid fa-plus me-1"></i>Add Book</a>
-        </li>
-      </ul>
-    </div>
-  </div>
-</nav>
-
-<section class="text-center py-3 mt-5">
-    <h1 class=" fw-bold mb-2">Your Personal Reading Tracker</h1>
-    <p class="text-muted col-md-8 col-lg-6 mx-auto mb-0">
-      Search millions of books via Open Library, organize your reading list, and track your page progress all in one place.
-    </p>
-  </section>
-
-<div class="container my-4 flex-grow-1">
-  <form id="search-form" class="row justify-content-center  mb-4">
-    <div class="pb-3 col-md-8 col-lg-6">   
-      <label for="search-input" class="form-label fw-semibold">Search the book name</label>
-      <div class="input-group">
-        <input type="text" id="search-input" class="form-control" placeholder="Enter book title or author..." required>
-        <button type="submit" class="btn btn-primary">Search</button>
+        <ul class="navbar-nav">
+          <li class="nav-item">
+            <a class="btn btn-rust btn-sm px-3 py-2" href="add.html"><i class="fa-solid fa-plus me-1"></i>Add Book</a>
+          </li>
+        </ul>
       </div>
     </div>
-  </form>
+  </nav>
 
-  <!-- Loading Spinner -->
-  <div id="loader" class="text-center my-5 d-none">
-    <div class="spinner-border text-primary" role="status">
-      <span class="visually-hidden">Loading...</span>
+  <section class="text-center pt-5 pb-3 px-3">
+    <div class="container">
+      <h1 class="display-6 fw-bold mb-3">Your Personal Reading Tracker</h1>
+      <p class="col-md-8 col-lg-6 mx-auto mb-0 text-muted-warm" style="line-height: 1.7;">
+        Search millions of books via Open Library, organize your reading list, and track your page progress all in one place.
+      </p>
     </div>
+  </section>
+
+  <div class="container my-4 flex-grow-1">
+    <form id="search-form" class="row justify-content-center mb-5">
+      <div class="col-md-8 col-lg-6">
+        <div class="search-box-wrapper p-4 shadow-sm">
+          <label for="search-input" class="form-label fw-semibold mb-2">Search the book name</label>
+          <div class="input-group">
+            <input type="text" id="search-input" class="form-control" placeholder="Enter book title or author..." required>
+            <button type="submit" class="btn btn-rust px-4">Search</button>
+          </div>
+        </div>
+      </div>
+    </form>
+
+
+    <div id="loader" class="text-center my-5 d-none">
+      <div class="spinner-border spinner-rust" role="status">
+        <span class="visually-hidden">Loading...</span>
+      </div>
+    </div>
+
+
+    <div id="results-grid" class="row g-4"></div>
   </div>
 
-  <!-- Search Results Grid -->
-  <div id="results-grid" class="row g-4"></div>
-</div>
+  <footer class="footer-editorial text-center py-3 mt-auto">
+    <small>@Personal Book &amp; Reading Tracker</small>
+  </footer>
 
-<footer class="bg-primary text-light text-center py-3 mt-auto"> 
-    <small>@Personal Book & Reading Tracker</small>
-</footer>
-
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"></script>
-<script src="main.js"></script>   
-<script src="search.js"></script> 
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="main.js"></script>
+  <script src="search.js"></script>
 
 </body>
 </html>
